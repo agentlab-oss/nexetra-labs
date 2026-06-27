@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lab 4 · Your First AI Chat — Nexetra Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="labs.css" />
+  <style>
+    .json-key  { color: #a5f3fc; }
+    .json-str  { color: #86efac; }
+    .json-num  { color: #fb923c; }
+    .json-bool { color: #fde68a; }
+    .annotated-block {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin: 16px 0 24px;
+    }
+    .ann-header {
+      background: rgba(255,255,255,0.03);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 16px;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+    .ann-body { padding: 16px 20px; font-family: var(--mono); font-size: 0.83rem; line-height: 1.7; }
+    .ann-row { display: flex; gap: 16px; margin-bottom: 4px; align-items: baseline; }
+    .ann-code { color: #a5f3fc; flex-shrink: 0; min-width: 200px; }
+    .ann-code .json-key { color: #a5f3fc; }
+    .ann-code .json-str { color: #86efac; }
+    .ann-code .json-num { color: #fb923c; }
+    .ann-code .json-bool { color: #fde68a; }
+    .ann-note { font-family: 'Space Grotesk', sans-serif; font-size: 0.8rem; color: var(--text-muted); }
+  </style>
+</head>
+<body>
+
+  <nav class="sidebar">
+    <a href="index.html" class="sidebar-logo">
+      <span class="logo-mark">NX</span>
+      <span class="logo-info">
+        <span class="logo-name">Nexetra Lab</span>
+        <span class="logo-sub">AI &amp; Linux Foundations</span>
+      </span>
+    </a>
+    <span class="nav-section-label">Foundations</span>
+    <a href="lab-00-terminal.html" class="nav-item">
+      <span class="nav-num">0</span>
+      <span class="nav-info"><span class="nav-title">The Terminal</span><span class="nav-time">~20 min</span></span>
+    </a>
+    <a href="lab-01-linux-basics.html" class="nav-item">
+      <span class="nav-num">1</span>
+      <span class="nav-info"><span class="nav-title">Linux Basics</span><span class="nav-time">~25 min</span></span>
+    </a>
+    <a href="lab-02-what-is-ai.html" class="nav-item">
+      <span class="nav-num">2</span>
+      <span class="nav-info"><span class="nav-title">What Is AI?</span><span class="nav-time">~20 min</span></span>
+    </a>
+    <a href="lab-03-what-is-ollama.html" class="nav-item">
+      <span class="nav-num">3</span>
+      <span class="nav-info"><span class="nav-title">What Is Ollama?</span><span class="nav-time">~20 min</span></span>
+    </a>
+    <a href="lab-04-first-ai-chat.html" class="nav-item active">
+      <span class="nav-num">4</span>
+      <span class="nav-info"><span class="nav-title">Your First AI Chat</span><span class="nav-time">~25 min</span></span>
+    </a>
+    <a href="lab-05-python-ollama.html" class="nav-item">
+      <span class="nav-num">5</span>
+      <span class="nav-info"><span class="nav-title">Python + Ollama</span><span class="nav-time">~30 min</span></span>
+    </a>
+    <div class="sidebar-footer">
+      <a href="https://mvp.nexetra.online/user-manual.html">User Manual</a>
+      <a href="index.html">All Labs</a>
+    </div>
+  </nav>
+
+  <div class="main">
+    <header class="lab-header">
+      <div class="lab-breadcrumb">
+        <a href="index.html">Labs</a><span class="sep">/</span>Lab 4
+      </div>
+      <div class="lab-meta">
+        <span class="badge badge-lab">Lab 4</span>
+        <span class="badge badge-time">~25 min</span>
+        <span class="badge badge-level">Beginner</span>
+      </div>
+      <h1>Your First AI Chat</h1>
+      <p class="subtitle">Send your first prompt from the terminal. Read the raw response. See exactly what is happening behind the scenes.</p>
+    </header>
+
+    <div class="content">
+
+      <div class="progress-wrap">
+        <div class="progress-label">Progress &mdash; Lab 4 of 5</div>
+        <div class="progress-bar"><div class="progress-fill" style="width: 67%"></div></div>
+      </div>
+
+      <!-- SECTION 1 -->
+      <h2>Set Your Model Variable</h2>
+      <p>Start by making sure your model variable is set. If you opened a new terminal session since Lab 3, you will need to set it again:</p>
+
+      <pre><span class="comment"># Check if it is already set</span>
+<span class="prompt">$ </span>echo $MODEL
+
+<span class="comment"># If the output is blank, set it (use YOUR model name from Lab 3)</span>
+<span class="prompt">$ </span>MODEL="phi3:latest"</pre>
+
+      <!-- SECTION 2 -->
+      <h2>Your First Prompt</h2>
+      <p>Run this command. It sends a prompt to Ollama and asks for a complete response before printing anything:</p>
+
+      <pre><span class="prompt">$ </span>curl -s http://localhost:11435/api/generate \
+  -H "Content-Type: application/json" \
+  -d "{\"model\":\"$MODEL\",\"prompt\":\"What is Linux in one sentence?\",\"stream\":false}"</pre>
+
+      <p>Wait a few seconds. You will see a wall of JSON. That is the raw response from Ollama. It will look something like this:</p>
+
+      <pre><span class="out">{"model":"phi3:latest","created_at":"2026-06-27T10:30:00Z","response":"Linux is an open-source operating system kernel first released in 1991 by Linus Torvalds, which serves as the foundation for many operating systems used worldwide.","done":true,"done_reason":"stop","context":[...],"total_duration":3421000000,"load_duration":50000000,"prompt_eval_count":18,"eval_count":42,"eval_duration":3000000000}</span></pre>
+
+      <p>Let us understand every piece of that.</p>
+
+      <!-- SECTION 3 -->
+      <h2>Reading the Response</h2>
+
+      <div class="annotated-block">
+        <div class="ann-header">Ollama API Response — annotated</div>
+        <div class="ann-body">
+          <div class="ann-row">
+            <span class="ann-code"><span class="json-key">"model"</span>: <span class="json-str">"phi3:latest"</span></span>
+            <span class="ann-note">Which model ran your prompt</span>
+          </div>
+          <div class="ann-row">
+            <span class="ann-code"><span class="json-key">"response"</span>: <span class="json-str">"Linux is..."</span></span>
+            <span class="ann-note">The actual answer — this is what you want</span>
+          </div>
+          <div class="ann-row">
+            <span class="ann-code"><span class="json-key">"done"</span>: <span class="json-bool">true</span></span>
+            <span class="ann-note">The model finished generating (not cut off)</span>
+          </div>
+          <div class="ann-row">
+            <span class="ann-code"><span class="json-key">"done_reason"</span>: <span class="json-str">"stop"</span></span>
+            <span class="ann-note">"stop" means it reached a natural end point</span>
+          </div>
+          <div class="ann-row">
+            <span class="ann-code"><span class="json-key">"total_duration"</span>: <span class="json-num">3421000000</span></span>
+            <span class="ann-note">Total time in nanoseconds (~3.4 seconds)</span>
+          </div>
+          <div class="ann-row">
+            <span class="ann-code"><span class="json-key">"prompt_eval_count"</span>: <span class="json-num">18</span></span>
+            <span class="ann-note">Tokens in your prompt (your input)</span>
+          </div>
+          <div class="ann-row">
+            <span class="ann-code"><span class="json-key">"eval_count"</span>: <span class="json-num">42</span></span>
+            <span class="ann-note">Tokens in the response (the model's output)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 4 -->
+      <h2>Pretty-Print the Response</h2>
+      <p>Reading that raw JSON is hard. Pipe it through Python's JSON formatter:</p>
+
+      <pre><span class="prompt">$ </span>curl -s http://localhost:11435/api/generate \
+  -H "Content-Type: application/json" \
+  -d "{\"model\":\"$MODEL\",\"prompt\":\"What is Linux in one sentence?\",\"stream\":false}" \
+  | python3 -m json.tool</pre>
+
+      <p>Now the output is indented and readable. Look for the <code>"response"</code> key — that is the actual AI-generated text.</p>
+
+      <!-- SECTION 5 -->
+      <h2>Extract Just the Text</h2>
+      <p>Most of the time you only want the text, not all the metadata. Extract it with Python in one line:</p>
+
+      <pre><span class="prompt">$ </span>curl -s http://localhost:11435/api/generate \
+  -H "Content-Type: application/json" \
+  -d "{\"model\":\"$MODEL\",\"prompt\":\"What is Linux in one sentence?\",\"stream\":false}" \
+  | python3 -c "import sys, json; print(json.load(sys.stdin)['response'])"
+<span class="out">Linux is an open-source operating system kernel first released in 1991 by Linus Torvalds, which serves as the foundation for many operating systems used worldwide.</span></pre>
+
+      <p>What that Python does:</p>
+      <ul>
+        <li><code>import sys, json</code> — load two built-in libraries</li>
+        <li><code>json.load(sys.stdin)</code> — read the JSON from the pipe into a Python dictionary</li>
+        <li><code>['response']</code> — look up the <code>response</code> key in that dictionary</li>
+        <li><code>print(...)</code> — print it to the screen</li>
+      </ul>
+
+      <!-- SECTION 6 -->
+      <h2>Understanding the Backslashes</h2>
+      <p>You may be wondering about all the <code>\"</code> in the command. This is shell escaping.</p>
+
+      <p>The <code>-d</code> flag sends data as a string. That string needs to be wrapped in double quotes. But the JSON inside also needs double quotes around keys and values. To put a double quote inside a double-quoted string, you escape it with a backslash: <code>\"</code>.</p>
+
+      <pre><span class="comment"># This is what you type:</span>
+-d "{\"model\":\"phi3:latest\"}"
+
+<span class="comment"># This is what the shell sends to curl:</span>
+{"model":"phi3:latest"}</pre>
+
+      <div class="callout tip">
+        <strong>Easier alternative:</strong> In Lab 5 you will use Python to build requests, which eliminates all this escaping. The curl approach is useful to know, but Python is cleaner for anything more complex.
+      </div>
+
+      <!-- SECTION 7 -->
+      <h2>Try Your Own Prompts</h2>
+      <p>Change the <code>prompt</code> value to anything you like. Here are some ideas to get you started:</p>
+
+      <pre><span class="comment"># Explain a concept simply</span>
+<span class="prompt">$ </span>curl -s http://localhost:11435/api/generate \
+  -H "Content-Type: application/json" \
+  -d "{\"model\":\"$MODEL\",\"prompt\":\"Explain what a container is like I am 10 years old.\",\"stream\":false}" \
+  | python3 -c "import sys,json; print(json.load(sys.stdin)['response'])"
+
+<span class="comment"># Ask for a list</span>
+<span class="prompt">$ </span>curl -s http://localhost:11435/api/generate \
+  -H "Content-Type: application/json" \
+  -d "{\"model\":\"$MODEL\",\"prompt\":\"Give me 5 Linux commands every beginner should know.\",\"stream\":false}" \
+  | python3 -c "import sys,json; print(json.load(sys.stdin)['response'])"</pre>
+
+      <!-- SECTION 8 -->
+      <h2>Bonus: Streaming Mode</h2>
+      <p>When you set <code>"stream": false</code>, Ollama waits until the full response is generated, then sends everything at once. That is why there is a pause before output appears.</p>
+
+      <p>Remove <code>"stream":false</code> (or set it to <code>true</code>) and Ollama streams tokens as they are generated — you see the response appear word by word, like watching someone type:</p>
+
+      <pre><span class="prompt">$ </span>curl -s http://localhost:11435/api/generate \
+  -H "Content-Type: application/json" \
+  -d "{\"model\":\"$MODEL\",\"prompt\":\"Count from 1 to 5 slowly.\"}"
+<span class="out">{"model":"phi3:latest","response":"1","done":false}
+{"model":"phi3:latest","response":",","done":false}
+{"model":"phi3:latest","response":" 2","done":false}
+{"model":"phi3:latest","response":",","done":false}
+...
+{"model":"phi3:latest","response":"","done":true}</span></pre>
+
+      <p>Each line is one JSON object, one token. This is how every chat interface you have ever used works — it streams tokens from the model and displays them as they arrive.</p>
+
+      <!-- SUMMARY -->
+      <div class="summary-box">
+        <h3>Lab 4 Complete</h3>
+        <ul>
+          <li>You sent your first HTTP request to Ollama using <code>curl</code></li>
+          <li>You read and understood the raw JSON response</li>
+          <li>You can pretty-print JSON using <code>python3 -m json.tool</code></li>
+          <li>You can extract just the response text using <code>python3 -c</code></li>
+          <li>You understand <code>"stream":false</code> vs streaming mode</li>
+          <li>You have asked the model your own questions from the terminal</li>
+        </ul>
+      </div>
+
+      <div class="lab-nav">
+        <a href="lab-03-what-is-ollama.html">&larr; Lab 3: What Is Ollama?</a>
+        <span class="lab-nav-spacer"></span>
+        <a href="lab-05-python-ollama.html" class="next-btn">Lab 5: Python + Ollama &rarr;</a>
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>

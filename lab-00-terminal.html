@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lab 0 · The Terminal — Nexetra Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="labs.css" />
+</head>
+<body>
+
+  <nav class="sidebar">
+    <a href="index.html" class="sidebar-logo">
+      <span class="logo-mark">NX</span>
+      <span class="logo-info">
+        <span class="logo-name">Nexetra Lab</span>
+        <span class="logo-sub">AI &amp; Linux Foundations</span>
+      </span>
+    </a>
+    <span class="nav-section-label">Foundations</span>
+    <a href="lab-00-terminal.html" class="nav-item active">
+      <span class="nav-num">0</span>
+      <span class="nav-info">
+        <span class="nav-title">The Terminal</span>
+        <span class="nav-time">~20 min</span>
+      </span>
+    </a>
+    <a href="lab-01-linux-basics.html" class="nav-item">
+      <span class="nav-num">1</span>
+      <span class="nav-info">
+        <span class="nav-title">Linux Basics</span>
+        <span class="nav-time">~25 min</span>
+      </span>
+    </a>
+    <a href="lab-02-what-is-ai.html" class="nav-item">
+      <span class="nav-num">2</span>
+      <span class="nav-info">
+        <span class="nav-title">What Is AI?</span>
+        <span class="nav-time">~20 min</span>
+      </span>
+    </a>
+    <a href="lab-03-what-is-ollama.html" class="nav-item">
+      <span class="nav-num">3</span>
+      <span class="nav-info">
+        <span class="nav-title">What Is Ollama?</span>
+        <span class="nav-time">~20 min</span>
+      </span>
+    </a>
+    <a href="lab-04-first-ai-chat.html" class="nav-item">
+      <span class="nav-num">4</span>
+      <span class="nav-info">
+        <span class="nav-title">Your First AI Chat</span>
+        <span class="nav-time">~25 min</span>
+      </span>
+    </a>
+    <a href="lab-05-python-ollama.html" class="nav-item">
+      <span class="nav-num">5</span>
+      <span class="nav-info">
+        <span class="nav-title">Python + Ollama</span>
+        <span class="nav-time">~30 min</span>
+      </span>
+    </a>
+    <div class="sidebar-footer">
+      <a href="https://mvp.nexetra.online/user-manual.html">User Manual</a>
+      <a href="index.html">All Labs</a>
+    </div>
+  </nav>
+
+  <div class="main">
+    <header class="lab-header">
+      <div class="lab-breadcrumb">
+        <a href="index.html">Labs</a>
+        <span class="sep">/</span>
+        Lab 0
+      </div>
+      <div class="lab-meta">
+        <span class="badge badge-lab">Lab 0</span>
+        <span class="badge badge-time">~20 min</span>
+        <span class="badge badge-level">Beginner</span>
+      </div>
+      <h1>The Terminal</h1>
+      <p class="subtitle">Your lab is running right now. This lab teaches you how to talk to it — one command at a time.</p>
+    </header>
+
+    <div class="content">
+
+      <div class="progress-wrap">
+        <div class="progress-label">Progress &mdash; Lab 0 of 5</div>
+        <div class="progress-bar"><div class="progress-fill" style="width: 0%"></div></div>
+      </div>
+
+      <!-- SECTION 1 -->
+      <h2>What Is a Terminal?</h2>
+      <p>
+        When you use Windows or macOS, you interact with the computer by clicking icons, dragging windows, and pressing buttons. This is called a <strong>graphical user interface (GUI)</strong>. It is designed to be friendly and visual.
+      </p>
+      <p>
+        A <strong>terminal</strong> is a different way of talking to a computer — using text commands. You type an instruction, press Enter, and the computer responds with text. That is the entire loop.
+      </p>
+
+      <div class="concept-grid">
+        <div class="concept-card">
+          <h4>GUI (what most people use)</h4>
+          <p>Click icons, drag files, use menus. Friendly but slow for repetitive tasks or remote machines.</p>
+        </div>
+        <div class="concept-card">
+          <h4>Terminal (what this lab uses)</h4>
+          <p>Type commands, read output. Steep at first, but extremely fast and powerful once learned.</p>
+        </div>
+      </div>
+
+      <p>
+        Professionals use terminals because they are <strong>faster</strong>, they work over slow connections, they can be automated, and they work the same way on every Linux server on the planet. This skill transfers everywhere.
+      </p>
+
+      <div class="callout tip">
+        <strong>You are already in a terminal.</strong> When you logged in to Guacamole and your lab opened, you landed inside a Linux terminal. Everything in this lab happens right there.
+      </div>
+
+      <!-- SECTION 2 -->
+      <h2>Reading the Prompt</h2>
+      <p>Before you type anything, look at what is already on screen. You will see a line like this:</p>
+
+      <pre>student@a23ce4010fd5:~$</pre>
+
+      <p>This is called the <strong>prompt</strong>. It tells you three things:</p>
+
+      <div class="prompt-anatomy">
+        <div class="pa-line">student@a23ce4010fd5:~$</div>
+        <div class="pa-row"><span class="pa-seg pa-user">student</span><span class="pa-desc">Your username — who you are logged in as</span></div>
+        <div class="pa-row"><span class="pa-seg pa-host">a23ce4010fd5</span><span class="pa-desc">The hostname — your unique container ID</span></div>
+        <div class="pa-row"><span class="pa-seg pa-path">~</span><span class="pa-desc">Your current directory — <code>~</code> means your home folder</span></div>
+        <div class="pa-row"><span class="pa-seg pa-sym">$</span><span class="pa-desc">The prompt symbol — means the shell is waiting for you to type</span></div>
+      </div>
+
+      <p>The <code>$</code> means "I am ready. What do you want to do?" When you see instructions that start with <code>$</code>, that symbol is the prompt — <strong>do not type it</strong>. Only type what comes after it.</p>
+
+      <!-- SECTION 3 -->
+      <h2>Your First Commands</h2>
+      <p>Type each command and press <kbd>Enter</kbd>. The green text below each command is what you should see back.</p>
+
+      <h3>Who am I?</h3>
+      <pre><span class="prompt">$ </span>whoami
+<span class="out">student</span></pre>
+      <p>Tells you the current username. Simple, but useful when you are working on a system you are not sure about.</p>
+
+      <h3>Where am I?</h3>
+      <pre><span class="prompt">$ </span>pwd
+<span class="out">/home/student</span></pre>
+      <p><code>pwd</code> stands for <strong>Print Working Directory</strong>. It tells you which folder you are currently inside. Think of it as "what folder am I in right now?"</p>
+
+      <h3>What is in here?</h3>
+      <pre><span class="prompt">$ </span>ls
+<span class="out">(nothing yet — your home folder is empty)</span></pre>
+      <p><code>ls</code> stands for <strong>list</strong>. It lists the files and folders in your current directory. An empty result is fine — you have not created anything yet.</p>
+
+      <h3>Print some text</h3>
+      <pre><span class="prompt">$ </span>echo "Hello, terminal!"
+<span class="out">Hello, terminal!</span></pre>
+      <p><code>echo</code> prints whatever you give it. You will use this constantly to test things, write to files, and debug scripts.</p>
+
+      <h3>What OS is this?</h3>
+      <pre><span class="prompt">$ </span>cat /etc/os-release | grep PRETTY_NAME
+<span class="out">PRETTY_NAME="Ubuntu 24.04.4 LTS"</span></pre>
+      <p>This is Ubuntu 24.04 — a version of Linux. Do not worry about the full command for now; you will understand every part of it by Lab 1.</p>
+
+      <h3>Clear the screen</h3>
+      <pre><span class="prompt">$ </span>clear</pre>
+      <p>Or press <kbd>Ctrl</kbd>+<kbd>L</kbd>. Clears all the text so you have a clean screen. Nothing is deleted — it is like scrolling to a blank page.</p>
+
+      <!-- SECTION 4 -->
+      <h2>Command Anatomy</h2>
+      <p>Every command you type follows the same pattern:</p>
+
+      <pre><span class="key">command</span>  <span class="str">-flag</span>  <span class="num">argument</span>
+
+<span class="comment">Example:</span>
+ls  -l  /home</pre>
+
+      <table>
+        <tr><th>Part</th><th>What it is</th><th>Example</th></tr>
+        <tr><td>command</td><td>The program to run</td><td><code>ls</code></td></tr>
+        <tr><td>-flag</td><td>An option that changes behavior. Starts with <code>-</code></td><td><code>-l</code> (long format)</td></tr>
+        <tr><td>argument</td><td>The thing the command acts on</td><td><code>/home</code> (the folder)</td></tr>
+      </table>
+
+      <p>Flags and arguments are optional. <code>ls</code> works on its own. <code>ls -l /home</code> adds detail and specifies where to look.</p>
+
+      <p>Try these variations:</p>
+      <pre><span class="prompt">$ </span>ls -l
+<span class="out">total 0</span>
+
+<span class="prompt">$ </span>ls -la
+<span class="out">total 24
+drwxr-xr-x 1 student student 4096 Jun 27 10:00 .
+drwxr-xr-x 1 root    root    4096 Jun 27 09:58 ..
+-rw-r--r-- 1 student student  220 Jun 27 09:58 .bash_logout
+...</span></pre>
+
+      <p>The <code>-a</code> flag means "show hidden files" (files that start with a dot <code>.</code>). The <code>-l</code> flag means "long format" — shows permissions, owner, size, and date. You can combine flags: <code>-la</code> or <code>-l -a</code> both work.</p>
+
+      <!-- SECTION 5 -->
+      <h2>Getting Unstuck</h2>
+      <p>You will run commands that do not work. That is normal and expected. Here are the three most important recovery skills.</p>
+
+      <h3>Cancel a running command — Ctrl+C</h3>
+      <p>If a command is running and you want to stop it, press <kbd>Ctrl</kbd>+<kbd>C</kbd>. This sends a "stop" signal to the program. You will use this constantly.</p>
+      <pre><span class="prompt">$ </span>ping google.com
+<span class="out">PING google.com (142.250.80.14) 56(84) bytes of data.
+64 bytes from ... icmp_seq=1 ttl=...
+64 bytes from ... icmp_seq=2 ttl=...
+^C</span>
+<span class="comment"># Press Ctrl+C to stop — ^ means Ctrl</span></pre>
+
+      <h3>Get help for any command</h3>
+      <p>Almost every command has a <code>--help</code> flag that prints usage information:</p>
+      <pre><span class="prompt">$ </span>ls --help
+<span class="out">Usage: ls [OPTION]... [FILE]...
+List information about the FILEs ...
+...</span></pre>
+
+      <h3>Read the manual</h3>
+      <p>For detailed documentation, use <code>man</code> (manual):</p>
+      <pre><span class="prompt">$ </span>man ls</pre>
+      <p>Press <kbd>Space</kbd> to scroll down, <kbd>b</kbd> to scroll up, and <kbd>q</kbd> to quit. Man pages look intimidating at first — just search for what you need.</p>
+
+      <!-- SECTION 6 -->
+      <h2>Work Faster: Tab and History</h2>
+      <p>Two habits that will save you an enormous amount of time:</p>
+
+      <h3>Tab completion</h3>
+      <p>Start typing a command or file name and press <kbd>Tab</kbd>. The shell will complete it for you, or show you the options if there are multiple matches.</p>
+      <pre><span class="prompt">$ </span>cat /etc/os-r<span style="opacity:0.5">[Tab]</span>
+<span class="comment"># shell completes to:</span>
+<span class="prompt">$ </span>cat /etc/os-release</pre>
+
+      <h3>Command history</h3>
+      <p>Press <kbd>&uarr;</kbd> to go back through your previous commands. Press <kbd>&darr;</kbd> to go forward. This means you never need to retype a long command.</p>
+
+      <pre><span class="comment"># Press ↑ to recall, edit, and re-run any previous command</span></pre>
+
+      <div class="callout success">
+        <strong>Quick challenge:</strong> Use tab completion to type <code>cat /etc/hostname</code> without typing the full word <code>hostname</code>. Then press <kbd>Enter</kbd> to see your container ID.
+      </div>
+
+      <!-- SUMMARY -->
+      <div class="summary-box">
+        <h3>Lab 0 Complete</h3>
+        <ul>
+          <li>You know what a terminal is and why professionals use it</li>
+          <li>You can read the prompt and understand what each part means</li>
+          <li>You have run your first commands: <code>whoami</code>, <code>pwd</code>, <code>ls</code>, <code>echo</code>, <code>clear</code></li>
+          <li>You understand the command-flag-argument pattern</li>
+          <li>You know how to cancel a command and get help</li>
+          <li>You can use Tab completion and command history</li>
+        </ul>
+      </div>
+
+      <div class="lab-nav">
+        <span class="lab-nav-spacer"></span>
+        <a href="lab-01-linux-basics.html" class="next-btn">Lab 1: Linux Basics &rarr;</a>
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>

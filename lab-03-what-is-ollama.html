@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lab 3 · What Is Ollama? — Nexetra Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="labs.css" />
+  <style>
+    .arch-diagram {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin: 16px 0 24px;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      color: var(--text-dim);
+      line-height: 2;
+    }
+    .arch-diagram .box {
+      display: inline-block;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 12px;
+      margin: 2px;
+    }
+    .arch-diagram .box.you   { border-color: rgba(251,146,60,0.4); color: #fb923c; background: rgba(251,146,60,0.08); }
+    .arch-diagram .box.http  { border-color: rgba(6,182,212,0.4);  color: var(--accent-2); background: rgba(6,182,212,0.08); }
+    .arch-diagram .box.ollama{ border-color: rgba(59,130,246,0.4); color: var(--accent); background: rgba(59,130,246,0.08); }
+    .arch-diagram .box.model { border-color: rgba(52,211,153,0.4); color: var(--green); background: rgba(52,211,153,0.08); }
+    .arch-diagram .arr { color: var(--text-muted); margin: 0 4px; }
+    .json-highlight { color: #fde68a; }
+    .json-str { color: #86efac; }
+    .json-num { color: #fb923c; }
+    .json-key { color: #a5f3fc; }
+  </style>
+</head>
+<body>
+
+  <nav class="sidebar">
+    <a href="index.html" class="sidebar-logo">
+      <span class="logo-mark">NX</span>
+      <span class="logo-info">
+        <span class="logo-name">Nexetra Lab</span>
+        <span class="logo-sub">AI &amp; Linux Foundations</span>
+      </span>
+    </a>
+    <span class="nav-section-label">Foundations</span>
+    <a href="lab-00-terminal.html" class="nav-item">
+      <span class="nav-num">0</span>
+      <span class="nav-info"><span class="nav-title">The Terminal</span><span class="nav-time">~20 min</span></span>
+    </a>
+    <a href="lab-01-linux-basics.html" class="nav-item">
+      <span class="nav-num">1</span>
+      <span class="nav-info"><span class="nav-title">Linux Basics</span><span class="nav-time">~25 min</span></span>
+    </a>
+    <a href="lab-02-what-is-ai.html" class="nav-item">
+      <span class="nav-num">2</span>
+      <span class="nav-info"><span class="nav-title">What Is AI?</span><span class="nav-time">~20 min</span></span>
+    </a>
+    <a href="lab-03-what-is-ollama.html" class="nav-item active">
+      <span class="nav-num">3</span>
+      <span class="nav-info"><span class="nav-title">What Is Ollama?</span><span class="nav-time">~20 min</span></span>
+    </a>
+    <a href="lab-04-first-ai-chat.html" class="nav-item">
+      <span class="nav-num">4</span>
+      <span class="nav-info"><span class="nav-title">Your First AI Chat</span><span class="nav-time">~25 min</span></span>
+    </a>
+    <a href="lab-05-python-ollama.html" class="nav-item">
+      <span class="nav-num">5</span>
+      <span class="nav-info"><span class="nav-title">Python + Ollama</span><span class="nav-time">~30 min</span></span>
+    </a>
+    <div class="sidebar-footer">
+      <a href="https://mvp.nexetra.online/user-manual.html">User Manual</a>
+      <a href="index.html">All Labs</a>
+    </div>
+  </nav>
+
+  <div class="main">
+    <header class="lab-header">
+      <div class="lab-breadcrumb">
+        <a href="index.html">Labs</a><span class="sep">/</span>Lab 3
+      </div>
+      <div class="lab-meta">
+        <span class="badge badge-lab">Lab 3</span>
+        <span class="badge badge-time">~20 min</span>
+        <span class="badge badge-level">Beginner</span>
+      </div>
+      <h1>What Is Ollama?</h1>
+      <p class="subtitle">Meet the model server running in your lab. Learn what HTTP APIs are, discover what models are loaded, and prepare your first prompt.</p>
+    </header>
+
+    <div class="content">
+
+      <div class="progress-wrap">
+        <div class="progress-label">Progress &mdash; Lab 3 of 5</div>
+        <div class="progress-bar"><div class="progress-fill" style="width: 50%"></div></div>
+      </div>
+
+      <!-- SECTION 1 -->
+      <h2>From Model File to Running AI</h2>
+      <p>
+        In Lab 2 you learned that a model is a file full of billions of numbers (weights). Having the file is not enough. You need something to <strong>load it into memory and serve it</strong> — to take your text input, run it through the model, and give you the output.
+      </p>
+      <p>
+        <strong>Ollama</strong> is that something. It is a lightweight program that runs in the background on this server. It loads AI models into RAM and listens for requests. When you send it a prompt, it runs inference and sends back the response.
+      </p>
+
+      <div class="arch-diagram">
+        <div>
+          <span class="box you">You (terminal)</span>
+          <span class="arr">──── HTTP request ────&gt;</span>
+          <span class="box ollama">Ollama :11435</span>
+          <span class="arr">──&gt;</span>
+          <span class="box model">AI Model (RAM)</span>
+        </div>
+        <div style="margin-top: 8px;">
+          <span class="box you">You (terminal)</span>
+          <span class="arr">&lt;─── HTTP response ───</span>
+          <span class="box ollama">Ollama :11435</span>
+          <span class="arr">&lt;──</span>
+          <span class="box model">inference result</span>
+        </div>
+      </div>
+
+      <p>
+        Ollama runs on <strong>port 11435</strong>. A <strong>port</strong> is like an apartment number — the server (IP address) is the building, and the port tells you which "door" to knock on. Port 11435 is where Ollama is listening.
+      </p>
+
+      <!-- SECTION 2 -->
+      <h2>What Is HTTP?</h2>
+      <p>
+        HTTP is the language computers use to talk to each other over a network. When you load a webpage, your browser sends an <strong>HTTP request</strong> to a server. The server sends back an <strong>HTTP response</strong> containing the page.
+      </p>
+      <p>
+        Ollama uses the same system — except instead of web pages, it sends and receives data in <strong>JSON</strong> format (you will see this in a moment). This pattern — software that talks HTTP and exchanges JSON — is called a <strong>REST API</strong>. It is everywhere in modern software.
+      </p>
+
+      <div class="concept-grid">
+        <div class="concept-card">
+          <h4>HTTP Request</h4>
+          <p>You send data <em>to</em> Ollama. Includes the model name, your prompt, and any settings.</p>
+        </div>
+        <div class="concept-card">
+          <h4>HTTP Response</h4>
+          <p>Ollama sends data <em>back</em> to you. Includes the AI-generated text, token counts, and timing info.</p>
+        </div>
+      </div>
+
+      <!-- SECTION 3 -->
+      <h2>Check That Ollama Is Running</h2>
+      <p>Open your lab terminal. Run this command:</p>
+
+      <pre><span class="prompt">$ </span>curl http://localhost:11435
+<span class="out">Ollama is running</span></pre>
+
+      <p>
+        <code>curl</code> is a command-line tool that sends HTTP requests. <code>localhost</code> means "this machine" — as opposed to a server on the internet. You are talking to Ollama running right here on your container&rsquo;s host.
+      </p>
+
+      <p>If you see <strong>Ollama is running</strong> — great. If you get an error, let your instructor know.</p>
+
+      <!-- SECTION 4 -->
+      <h2>Discover Your Models</h2>
+      <p>Ollama has an API endpoint that lists all the models it has loaded. Try it:</p>
+
+      <pre><span class="prompt">$ </span>curl -s http://localhost:11435/api/tags
+<span class="out">{"models":[{"name":"phi3:latest","model":"phi3:latest","modified_at":"...","size":2394847488,...}]}</span></pre>
+
+      <p>That output is <strong>JSON</strong> — a structured data format. It is one long line that is hard to read. Let Python pretty-print it:</p>
+
+      <pre><span class="prompt">$ </span>curl -s http://localhost:11435/api/tags | python3 -m json.tool
+<span class="out">{
+    "models": [
+        {
+            "name": "<span class="json-str">phi3:latest</span>",
+            "size": <span class="json-num">2394847488</span>,
+            "details": {
+                "parameter_size": "<span class="json-str">3.8B</span>",
+                "quantization_level": "<span class="json-str">Q4_0</span>"
+            }
+        }
+    ]
+}</span></pre>
+
+      <p>This tells you:</p>
+      <ul>
+        <li><strong>name</strong> — the model identifier you will use in every request (e.g. <code>phi3:latest</code>)</li>
+        <li><strong>size</strong> — the file size in bytes (~2.4 GB for phi3)</li>
+        <li><strong>parameter_size</strong> — 3.8B means 3.8 billion parameters</li>
+        <li><strong>quantization_level</strong> — Q4_0 is a compressed format that runs faster on limited hardware</li>
+      </ul>
+
+      <div class="callout tip">
+        <strong>Your model name may be different.</strong> Whatever appears in the <code>name</code> field — that is what you will use in the next two labs. Write it down now.
+      </div>
+
+      <!-- SECTION 5 -->
+      <h2>Save the Model Name as a Variable</h2>
+      <p>You are going to type the model name many times in the next two labs. Save it as a shell variable so you only have to type it once:</p>
+
+      <pre><span class="comment"># Replace phi3:latest with whatever name you saw above</span>
+<span class="prompt">$ </span>MODEL="phi3:latest"
+
+<span class="comment"># Verify it is set</span>
+<span class="prompt">$ </span>echo $MODEL
+<span class="out">phi3:latest</span></pre>
+
+      <p>
+        A <strong>shell variable</strong> stores a value you can reuse. The <code>$</code> prefix is how you read it back. This variable only lasts for your current terminal session — if you close the terminal and come back, you will need to set it again.
+      </p>
+
+      <div class="callout warning">
+        <strong>No spaces around the <code>=</code> sign.</strong> Shell variables are strict: <code>MODEL="phi3:latest"</code> works. <code>MODEL = "phi3:latest"</code> does not. This trips up almost everyone at first.
+      </div>
+
+      <!-- SECTION 6 -->
+      <h2>What Is JSON?</h2>
+      <p>JSON (JavaScript Object Notation) is how programs exchange structured data. You will see it everywhere when working with APIs. The rules are simple:</p>
+
+      <pre><span class="comment"># A JSON object — key/value pairs inside { }</span>
+{
+  <span class="json-key">"name"</span>: <span class="json-str">"phi3:latest"</span>,
+  <span class="json-key">"size"</span>: <span class="json-num">2394847488</span>,
+  <span class="json-key">"loaded"</span>: <span class="json-highlight">true</span>
+}
+
+<span class="comment"># A JSON array — a list inside [ ]</span>
+[<span class="json-str">"apple"</span>, <span class="json-str">"banana"</span>, <span class="json-str">"cherry"</span>]
+
+<span class="comment"># Nested — objects inside arrays inside objects</span>
+{
+  <span class="json-key">"models"</span>: [
+    { <span class="json-key">"name"</span>: <span class="json-str">"phi3:latest"</span> }
+  ]
+}</pre>
+
+      <p>When you send a request to Ollama in the next lab, you will write a small JSON object as part of the command. When Ollama responds, you will parse the JSON to find the text you care about.</p>
+
+      <!-- SECTION 7 -->
+      <h2>Explore the API</h2>
+      <p>Ollama has several endpoints. Here are the key ones:</p>
+
+      <table>
+        <tr><th>Endpoint</th><th>What it does</th></tr>
+        <tr><td>GET /api/tags</td><td>List all loaded models</td></tr>
+        <tr><td>POST /api/generate</td><td>Send a prompt, get a response (what you use in Lab 4)</td></tr>
+        <tr><td>POST /api/chat</td><td>Multi-turn conversation with message history</td></tr>
+        <tr><td>GET /api/version</td><td>Show the Ollama version</td></tr>
+      </table>
+
+      <p>Try the version endpoint now:</p>
+      <pre><span class="prompt">$ </span>curl -s http://localhost:11435/api/version
+<span class="out">{"version":"0.3.14"}</span></pre>
+
+      <div class="callout success">
+        <strong>You are ready for Lab 4.</strong> You know which model is loaded, you have it saved in a variable, and you understand that Ollama is just an HTTP server that speaks JSON. The next lab sends your first real prompt.
+      </div>
+
+      <!-- SUMMARY -->
+      <div class="summary-box">
+        <h3>Lab 3 Complete</h3>
+        <ul>
+          <li>Ollama is a model server — it loads AI models into RAM and serves HTTP requests</li>
+          <li>It runs on port 11435 on this machine (<code>localhost:11435</code>)</li>
+          <li>You confirmed Ollama is running with <code>curl http://localhost:11435</code></li>
+          <li>You found your model name using <code>/api/tags</code></li>
+          <li>You stored it in a shell variable: <code>MODEL="..."</code></li>
+          <li>You understand the basics of JSON and REST APIs</li>
+        </ul>
+      </div>
+
+      <div class="lab-nav">
+        <a href="lab-02-what-is-ai.html">&larr; Lab 2: What Is AI?</a>
+        <span class="lab-nav-spacer"></span>
+        <a href="lab-04-first-ai-chat.html" class="next-btn">Lab 4: Your First AI Chat &rarr;</a>
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>

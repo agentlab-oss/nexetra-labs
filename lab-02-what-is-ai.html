@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lab 2 · What Is AI? — Nexetra Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="labs.css" />
+  <style>
+    .token-demo {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      margin: 16px 0 24px;
+      font-family: var(--mono);
+      font-size: 0.88rem;
+      line-height: 1.8;
+    }
+    .token { display: inline-block; padding: 1px 4px; border-radius: 3px; margin: 1px; }
+    .t0 { background: rgba(59,130,246,0.2);  border: 1px solid rgba(59,130,246,0.3);  color: #93c5fd; }
+    .t1 { background: rgba(6,182,212,0.2);   border: 1px solid rgba(6,182,212,0.3);   color: #67e8f9; }
+    .t2 { background: rgba(52,211,153,0.2);  border: 1px solid rgba(52,211,153,0.3);  color: #6ee7b7; }
+    .t3 { background: rgba(251,146,60,0.2);  border: 1px solid rgba(251,146,60,0.3);  color: #fbbf24; }
+    .t4 { background: rgba(167,139,250,0.2); border: 1px solid rgba(167,139,250,0.3); color: #c4b5fd; }
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 16px 0 24px;
+    }
+    .compare-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+    .compare-box h4 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 12px; color: var(--text-muted); }
+    .compare-box p  { font-size: 0.875rem; color: var(--text-dim); margin: 0; }
+    .compare-box.highlight { border-color: rgba(59,130,246,0.3); background: rgba(59,130,246,0.05); }
+    .compare-box.highlight h4 { color: var(--accent); }
+  </style>
+</head>
+<body>
+
+  <nav class="sidebar">
+    <a href="index.html" class="sidebar-logo">
+      <span class="logo-mark">NX</span>
+      <span class="logo-info">
+        <span class="logo-name">Nexetra Lab</span>
+        <span class="logo-sub">AI &amp; Linux Foundations</span>
+      </span>
+    </a>
+    <span class="nav-section-label">Foundations</span>
+    <a href="lab-00-terminal.html" class="nav-item">
+      <span class="nav-num">0</span>
+      <span class="nav-info"><span class="nav-title">The Terminal</span><span class="nav-time">~20 min</span></span>
+    </a>
+    <a href="lab-01-linux-basics.html" class="nav-item">
+      <span class="nav-num">1</span>
+      <span class="nav-info"><span class="nav-title">Linux Basics</span><span class="nav-time">~25 min</span></span>
+    </a>
+    <a href="lab-02-what-is-ai.html" class="nav-item active">
+      <span class="nav-num">2</span>
+      <span class="nav-info"><span class="nav-title">What Is AI?</span><span class="nav-time">~20 min</span></span>
+    </a>
+    <a href="lab-03-what-is-ollama.html" class="nav-item">
+      <span class="nav-num">3</span>
+      <span class="nav-info"><span class="nav-title">What Is Ollama?</span><span class="nav-time">~20 min</span></span>
+    </a>
+    <a href="lab-04-first-ai-chat.html" class="nav-item">
+      <span class="nav-num">4</span>
+      <span class="nav-info"><span class="nav-title">Your First AI Chat</span><span class="nav-time">~25 min</span></span>
+    </a>
+    <a href="lab-05-python-ollama.html" class="nav-item">
+      <span class="nav-num">5</span>
+      <span class="nav-info"><span class="nav-title">Python + Ollama</span><span class="nav-time">~30 min</span></span>
+    </a>
+    <div class="sidebar-footer">
+      <a href="https://mvp.nexetra.online/user-manual.html">User Manual</a>
+      <a href="index.html">All Labs</a>
+    </div>
+  </nav>
+
+  <div class="main">
+    <header class="lab-header">
+      <div class="lab-breadcrumb">
+        <a href="index.html">Labs</a><span class="sep">/</span>Lab 2
+      </div>
+      <div class="lab-meta">
+        <span class="badge badge-lab">Lab 2</span>
+        <span class="badge badge-time">~20 min</span>
+        <span class="badge badge-level">Beginner</span>
+      </div>
+      <h1>What Is AI?</h1>
+      <p class="subtitle">Before you use it, understand it. This lab is all concepts — no commands. Read it, then continue.</p>
+    </header>
+
+    <div class="content">
+
+      <div class="progress-wrap">
+        <div class="progress-label">Progress &mdash; Lab 2 of 5</div>
+        <div class="progress-bar"><div class="progress-fill" style="width: 33%"></div></div>
+      </div>
+
+      <!-- SECTION 1 -->
+      <h2>Traditional Programming vs. AI</h2>
+      <p>
+        For most of computing history, software worked like this: a programmer wrote rules, and the computer followed them exactly. If you want to detect spam email, you write rules like: <em>"if the subject contains 'FREE MONEY' — mark as spam."</em>
+      </p>
+      <p>
+        This works for simple problems. But human language is messy. Rules break down fast. What about "free money" with a lowercase f? What about a message that never says free money but is clearly spam?
+      </p>
+
+      <div class="compare-grid">
+        <div class="compare-box">
+          <h4>Traditional Programming</h4>
+          <p>You write the rules.<br>The computer follows them.<br>It fails at anything you didn't think of.</p>
+        </div>
+        <div class="compare-box highlight">
+          <h4>Machine Learning</h4>
+          <p>You show examples.<br>The computer finds the rules.<br>It generalizes to things it hasn't seen before.</p>
+        </div>
+      </div>
+
+      <p>
+        <strong>Machine learning</strong> flips the model: instead of you writing the rules, you give the system thousands (or billions) of examples and let it figure out the patterns. The result is a <strong>model</strong> — a mathematical function that approximates what it has learned.
+      </p>
+
+      <!-- SECTION 2 -->
+      <h2>What Is a Language Model?</h2>
+      <p>
+        A <strong>language model</strong> is a type of AI that has been trained specifically on text. It has read an enormous amount of human writing — books, websites, code, conversations — and learned the patterns in how words fit together.
+      </p>
+      <p>
+        At its core, a language model does one thing: given some text, predict what comes next. That sounds simple. But when you do it well enough, with a large enough model trained on enough data, something remarkable happens: the model appears to reason, explain, summarize, translate, and write code.
+      </p>
+
+      <div class="callout">
+        <strong>LLM</strong> stands for <strong>Large Language Model</strong>. "Large" means it has billions of parameters. Examples you have probably heard of: GPT-4, Claude, Gemini. The models in your lab are smaller but work the same way.
+      </div>
+
+      <!-- SECTION 3 -->
+      <h2>What Are Tokens?</h2>
+      <p>
+        You and I read words. An AI does not. It reads <strong>tokens</strong> — chunks of text that are somewhere between a character and a word.
+      </p>
+      <p>Here is how the sentence "The quick brown fox" might look as tokens:</p>
+
+      <div class="token-demo">
+        <span class="token t0">The</span><span class="token t1"> quick</span><span class="token t2"> brown</span><span class="token t3"> fox</span>
+      </div>
+
+      <p>That was clean. But common words get split too:</p>
+
+      <div class="token-demo">
+        <span class="token t0">un</span><span class="token t1">believ</span><span class="token t2">able</span>
+        &nbsp;&nbsp;
+        <span class="token t3">token</span><span class="token t4">ization</span>
+      </div>
+
+      <p>Why does this matter? A few reasons:</p>
+      <ul>
+        <li>AI models have a <strong>context window</strong> — a maximum number of tokens they can process at once. Think of it as the model's working memory.</li>
+        <li>Tokens are how you are billed when using cloud AI services (not relevant here, since your model is local and free).</li>
+        <li>It explains some AI quirks: why AI sometimes miscounts letters, or makes weird hyphenation mistakes — it is not seeing the same units you are.</li>
+      </ul>
+
+      <div class="callout tip">
+        <strong>Rule of thumb:</strong> 1 token ≈ 0.75 words in English. A 1,000-word essay is roughly 1,300 tokens. A typical model response you get in these labs is 100–500 tokens.
+      </div>
+
+      <!-- SECTION 4 -->
+      <h2>Parameters and Weights</h2>
+      <p>
+        When a model is trained, it adjusts billions of numbers — called <strong>parameters</strong> or <strong>weights</strong> — until it gets good at predicting text. Training is expensive: it requires massive compute clusters running for weeks, and costs millions of dollars.
+      </p>
+      <p>
+        After training, those weights are saved to disk. The model file you have in your lab is just that: a file full of billions of carefully tuned numbers. When you run the model, the computer loads those numbers into memory and uses them to process your input.
+      </p>
+      <p>
+        Bigger models (more parameters) are generally more capable but also require more memory and are slower to run. Your lab has been configured with models that fit comfortably within its 7.7 GB of RAM.
+      </p>
+
+      <div class="concept-grid">
+        <div class="concept-card">
+          <h4>Small model (1–4B params)</h4>
+          <p>Fast. Runs on a laptop. Good at conversation and simple tasks. May struggle with complex reasoning.</p>
+        </div>
+        <div class="concept-card">
+          <h4>Large model (70B+ params)</h4>
+          <p>Slower and needs significant hardware. Closer to GPT-4 quality. Handles nuance and complex tasks well.</p>
+        </div>
+      </div>
+
+      <!-- SECTION 5 -->
+      <h2>Inference</h2>
+      <p>
+        <strong>Training</strong> is when the model learns from data. That happened before you got here — it is done.<br>
+        <strong>Inference</strong> is when you give the model input and it produces output. That is what happens every time you send it a prompt.
+      </p>
+
+      <pre><span class="comment">Input (your prompt)</span>
+        │
+        ▼
+  ┌──────────────────┐
+  │   Language Model │  ←  billions of parameters in RAM
+  └──────────────────┘
+        │
+        ▼
+<span class="out">Output (the response)</span></pre>
+
+      <p>
+        Inference is just math — a very large amount of it. The model multiplies your input through those billions of weights, token by token, to generate a response. It does not "think" or "know" anything in the way humans do. It predicts.
+      </p>
+
+      <!-- SECTION 6 -->
+      <h2>Local vs. Cloud AI</h2>
+      <p>When you use ChatGPT or Claude through a browser, your prompt travels over the internet to a massive data center, gets processed on servers you do not own, and the response comes back to you. The model never runs on your machine.</p>
+
+      <div class="compare-grid">
+        <div class="compare-box">
+          <h4>Cloud AI (ChatGPT, Claude, etc.)</h4>
+          <p>Always available. Frontier quality. But: your data leaves your machine, costs money at scale, requires internet, and you have no control over the model.</p>
+        </div>
+        <div class="compare-box highlight">
+          <h4>Local AI (what you have)</h4>
+          <p>Runs entirely on this server. Your prompts never leave this machine. Free to use as much as you want. You control everything.</p>
+        </div>
+      </div>
+
+      <p>
+        For learning, local AI is ideal. You can experiment freely, inspect what is happening under the hood, and build a real understanding of how inference works — without depending on an internet connection or paying per request.
+      </p>
+
+      <div class="callout success">
+        <strong>This is the point of Nexetra Lab.</strong> You have a real AI model running on real hardware that you can poke, prod, and build on. Most people never get this experience outside of a job at a tech company.
+      </div>
+
+      <!-- SUMMARY -->
+      <div class="summary-box">
+        <h3>Lab 2 Complete</h3>
+        <ul>
+          <li>AI learns patterns from examples rather than following hand-written rules</li>
+          <li>A language model predicts the next token based on the input it receives</li>
+          <li>Tokens are the chunks a model reads — roughly 0.75 words each</li>
+          <li>Parameters are billions of numbers that encode what the model learned during training</li>
+          <li>Inference is the process of running the model to get a response</li>
+          <li>Local models run entirely on your machine — private, free, and fully inspectable</li>
+        </ul>
+      </div>
+
+      <div class="lab-nav">
+        <a href="lab-01-linux-basics.html">&larr; Lab 1: Linux Basics</a>
+        <span class="lab-nav-spacer"></span>
+        <a href="lab-03-what-is-ollama.html" class="next-btn">Lab 3: What Is Ollama? &rarr;</a>
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>

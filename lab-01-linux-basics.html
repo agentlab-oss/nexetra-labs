@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lab 1 · Linux Basics — Nexetra Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="labs.css" />
+</head>
+<body>
+
+  <nav class="sidebar">
+    <a href="index.html" class="sidebar-logo">
+      <span class="logo-mark">NX</span>
+      <span class="logo-info">
+        <span class="logo-name">Nexetra Lab</span>
+        <span class="logo-sub">AI &amp; Linux Foundations</span>
+      </span>
+    </a>
+    <span class="nav-section-label">Foundations</span>
+    <a href="lab-00-terminal.html" class="nav-item">
+      <span class="nav-num">0</span>
+      <span class="nav-info"><span class="nav-title">The Terminal</span><span class="nav-time">~20 min</span></span>
+    </a>
+    <a href="lab-01-linux-basics.html" class="nav-item active">
+      <span class="nav-num">1</span>
+      <span class="nav-info"><span class="nav-title">Linux Basics</span><span class="nav-time">~25 min</span></span>
+    </a>
+    <a href="lab-02-what-is-ai.html" class="nav-item">
+      <span class="nav-num">2</span>
+      <span class="nav-info"><span class="nav-title">What Is AI?</span><span class="nav-time">~20 min</span></span>
+    </a>
+    <a href="lab-03-what-is-ollama.html" class="nav-item">
+      <span class="nav-num">3</span>
+      <span class="nav-info"><span class="nav-title">What Is Ollama?</span><span class="nav-time">~20 min</span></span>
+    </a>
+    <a href="lab-04-first-ai-chat.html" class="nav-item">
+      <span class="nav-num">4</span>
+      <span class="nav-info"><span class="nav-title">Your First AI Chat</span><span class="nav-time">~25 min</span></span>
+    </a>
+    <a href="lab-05-python-ollama.html" class="nav-item">
+      <span class="nav-num">5</span>
+      <span class="nav-info"><span class="nav-title">Python + Ollama</span><span class="nav-time">~30 min</span></span>
+    </a>
+    <div class="sidebar-footer">
+      <a href="https://mvp.nexetra.online/user-manual.html">User Manual</a>
+      <a href="index.html">All Labs</a>
+    </div>
+  </nav>
+
+  <div class="main">
+    <header class="lab-header">
+      <div class="lab-breadcrumb">
+        <a href="index.html">Labs</a><span class="sep">/</span>Lab 1
+      </div>
+      <div class="lab-meta">
+        <span class="badge badge-lab">Lab 1</span>
+        <span class="badge badge-time">~25 min</span>
+        <span class="badge badge-level">Beginner</span>
+      </div>
+      <h1>Linux Basics</h1>
+      <p class="subtitle">Navigate the file system, create and manage files, install software, and understand who owns what.</p>
+    </header>
+
+    <div class="content">
+
+      <div class="progress-wrap">
+        <div class="progress-label">Progress &mdash; Lab 1 of 5</div>
+        <div class="progress-bar"><div class="progress-fill" style="width: 17%"></div></div>
+      </div>
+
+      <!-- SECTION 1 -->
+      <h2>The Linux File System</h2>
+      <p>
+        On Windows, files live in drives: <code>C:\Users\YourName\Documents</code>. On Linux, there are no drive letters. Instead, <strong>everything starts from a single root</strong> written as <code>/</code>.
+      </p>
+      <p>Think of it as a tree. The trunk is <code>/</code>. Branches are folders. Leaves are files. Every file and folder on the system has an address that starts from that root.</p>
+
+      <pre><span class="comment"># The Linux directory tree (simplified)</span>
+/
+├── home/           <span class="comment"># User home folders</span>
+│   └── student/    <span class="comment"># YOUR home — this is where you start</span>
+├── etc/            <span class="comment"># System configuration files</span>
+├── var/            <span class="comment"># Logs, databases, variable data</span>
+├── tmp/            <span class="comment"># Temporary files (cleared on reboot)</span>
+├── usr/            <span class="comment"># Installed programs</span>
+└── bin/            <span class="comment"># Essential system commands</span></pre>
+
+      <p>
+        Your home folder is <code>/home/student</code>. Linux gives you a shortcut: <code>~</code> always means your home. So <code>~/documents</code> is the same as <code>/home/student/documents</code>.
+      </p>
+
+      <div class="callout tip">
+        <strong>Key concept:</strong> A <strong>path</strong> is the address of a file or folder. <code>/home/student/notes.txt</code> is an <em>absolute path</em> (starts from root). <code>notes.txt</code> is a <em>relative path</em> (relative to where you currently are).
+      </div>
+
+      <!-- SECTION 2 -->
+      <h2>Navigating</h2>
+      <p>You already know <code>pwd</code> and <code>ls</code>. Here is how to move around.</p>
+
+      <h3>Change directory</h3>
+      <pre><span class="prompt">$ </span>cd /etc
+<span class="prompt">$ </span>pwd
+<span class="out">/etc</span>
+
+<span class="prompt">$ </span>ls
+<span class="out">apt  bash.bashrc  cron.d  hostname  hosts  os-release  passwd  ...</span></pre>
+
+      <h3>Go up one level</h3>
+      <pre><span class="prompt">$ </span>cd ..
+<span class="prompt">$ </span>pwd
+<span class="out">/</span></pre>
+      <p><code>..</code> always means "the folder above this one." <code>.</code> (single dot) always means "this folder."</p>
+
+      <h3>Go home</h3>
+      <pre><span class="prompt">$ </span>cd ~
+<span class="prompt">$ </span>pwd
+<span class="out">/home/student</span></pre>
+      <p>Or just type <code>cd</code> with nothing after it — it defaults to your home folder.</p>
+
+      <h3>List with details</h3>
+      <pre><span class="prompt">$ </span>ls -la /etc
+<span class="out">total 120
+drwxr-xr-x 1 root root 4096 Jun 27 09:58 .
+drwxr-xr-x 1 root root 4096 Jun 27 09:58 ..
+-rw-r--r-- 1 root root  13  Jun 27 09:58 hostname
+-rw-r--r-- 1 root root 224  Jun 27 09:58 hosts
+...</span></pre>
+      <p>You will learn what those <code>drwxr-xr-x</code> columns mean in the permissions section below.</p>
+
+      <!-- SECTION 3 -->
+      <h2>Creating Files and Folders</h2>
+      <p>Navigate back home first:</p>
+      <pre><span class="prompt">$ </span>cd ~</pre>
+
+      <h3>Create a folder</h3>
+      <pre><span class="prompt">$ </span>mkdir my-lab
+<span class="prompt">$ </span>ls
+<span class="out">my-lab</span></pre>
+
+      <h3>Create a file</h3>
+      <pre><span class="prompt">$ </span>cd my-lab
+<span class="prompt">$ </span>touch notes.txt
+<span class="prompt">$ </span>ls
+<span class="out">notes.txt</span></pre>
+      <p><code>touch</code> creates an empty file. If the file already exists, it just updates its timestamp. Nothing else.</p>
+
+      <h3>Write text into a file</h3>
+      <pre><span class="prompt">$ </span>echo "My first Linux file" > notes.txt</pre>
+      <p>The <code>&gt;</code> symbol redirects the output of <code>echo</code> into the file. <strong>It overwrites the file</strong> if it already has content.</p>
+      <p>To <strong>add</strong> to a file without overwriting, use <code>&gt;&gt;</code>:</p>
+      <pre><span class="prompt">$ </span>echo "A second line" >> notes.txt</pre>
+
+      <!-- SECTION 4 -->
+      <h2>Reading Files</h2>
+      <h3>Print the whole file</h3>
+      <pre><span class="prompt">$ </span>cat notes.txt
+<span class="out">My first Linux file
+A second line</span></pre>
+      <p><code>cat</code> stands for concatenate. It prints the file contents straight to the terminal. Good for small files.</p>
+
+      <h3>Read a large file one page at a time</h3>
+      <pre><span class="prompt">$ </span>less /etc/passwd</pre>
+      <p>Use <kbd>Space</kbd> to scroll down, <kbd>b</kbd> to scroll up, <kbd>/word</kbd> to search, and <kbd>q</kbd> to quit.</p>
+
+      <h3>See just the first or last lines</h3>
+      <pre><span class="prompt">$ </span>head -5 /etc/passwd
+<span class="out">(first 5 lines)</span>
+
+<span class="prompt">$ </span>tail -5 /etc/passwd
+<span class="out">(last 5 lines)</span></pre>
+      <p><code>tail -f</code> is especially useful: it follows a file in real time. Used constantly for watching log files.</p>
+
+      <!-- SECTION 5 -->
+      <h2>Copying and Moving</h2>
+      <pre><span class="prompt">$ </span>cp notes.txt notes-backup.txt
+<span class="prompt">$ </span>ls
+<span class="out">notes-backup.txt  notes.txt</span></pre>
+
+      <pre><span class="prompt">$ </span>mv notes-backup.txt archive.txt
+<span class="prompt">$ </span>ls
+<span class="out">archive.txt  notes.txt</span></pre>
+      <p><code>mv</code> does two jobs: it <strong>moves</strong> files to a new location, and it <strong>renames</strong> them. In the example above, the file stays in the same folder but gets a new name.</p>
+
+      <!-- SECTION 6 -->
+      <h2>Deleting Files</h2>
+      <div class="callout danger">
+        <strong>Warning: Linux has no recycle bin.</strong> When you delete a file with <code>rm</code>, it is gone permanently. There is no undo. Always be certain before you delete.
+      </div>
+
+      <pre><span class="prompt">$ </span>rm archive.txt
+<span class="prompt">$ </span>ls
+<span class="out">notes.txt</span></pre>
+
+      <p>To delete a folder and everything inside it:</p>
+      <pre><span class="prompt">$ </span>rm -r folder-name/</pre>
+      <p>The <code>-r</code> flag means <strong>recursive</strong> — it goes into the folder and deletes everything inside it too.</p>
+
+      <!-- SECTION 7 -->
+      <h2>Understanding Permissions</h2>
+      <p>Run <code>ls -la</code> and look at the left column:</p>
+      <pre><span class="prompt">$ </span>ls -la
+<span class="out">-rw-r--r-- 1 student student 36 Jun 27 10:05 notes.txt</span></pre>
+
+      <p>The first 10 characters describe the permissions:</p>
+      <pre><span class="comment">  Type  Owner  Group  Everyone
+  │     │││    │││    │││
+  -     rw-    r--    r--
+  file  read,  read   read
+        write  only   only</span></pre>
+
+      <table>
+        <tr><th>Character</th><th>Meaning</th></tr>
+        <tr><td>-</td><td>Regular file (<code>d</code> would mean directory)</td></tr>
+        <tr><td>r</td><td>Read permission</td></tr>
+        <tr><td>w</td><td>Write permission</td></tr>
+        <tr><td>x</td><td>Execute permission (run as a program)</td></tr>
+        <tr><td>-</td><td>Permission not granted</td></tr>
+      </table>
+
+      <p>To make a file executable (runnable as a script):</p>
+      <pre><span class="prompt">$ </span>chmod +x my-script.sh</pre>
+
+      <!-- SECTION 8 -->
+      <h2>Installing Software with apt</h2>
+      <p>
+        Your lab has <strong>apt</strong> — the Ubuntu package manager. Think of it as an app store you control from the terminal. Over 50,000 packages are available.
+      </p>
+
+      <h3>Update the package list</h3>
+      <pre><span class="prompt">$ </span>sudo apt update
+<span class="out">Get:1 http://archive.ubuntu.com/ubuntu noble InRelease [...]
+...
+Reading package lists... Done</span></pre>
+      <p>Always run <code>sudo apt update</code> before installing. It refreshes the list of available software. <strong><code>sudo</code></strong> means "run this as an administrator" — you have it in your lab.</p>
+
+      <h3>Install a package</h3>
+      <pre><span class="prompt">$ </span>sudo apt install -y curl
+<span class="out">Reading package lists... Done
+Building dependency tree... Done
+...
+curl is already the newest version (8.5.0-2ubuntu10).</span></pre>
+      <p>The <code>-y</code> flag means "yes to all prompts." Without it, apt will ask you to confirm.</p>
+
+      <h3>Find what to install</h3>
+      <pre><span class="prompt">$ </span>apt search "network scanner"
+<span class="out">nmap/noble 7.94+git20230807 amd64
+  The Network Mapper</span></pre>
+
+      <div class="callout success">
+        <strong>Try it:</strong> Install <code>tree</code> and use it to see a visual map of your home folder.
+        <pre style="margin:10px 0 0"><span class="prompt">$ </span>sudo apt install -y tree
+<span class="prompt">$ </span>tree ~</pre>
+      </div>
+
+      <!-- SUMMARY -->
+      <div class="summary-box">
+        <h3>Lab 1 Complete</h3>
+        <ul>
+          <li>You understand the Linux file system and the role of <code>/</code> and <code>~</code></li>
+          <li>You can navigate with <code>cd</code>, <code>ls</code>, and <code>pwd</code></li>
+          <li>You can create, read, copy, move, and delete files</li>
+          <li>You can write text into files using <code>echo</code> and <code>&gt;</code></li>
+          <li>You can read permissions from <code>ls -la</code></li>
+          <li>You can install any package using <code>sudo apt install</code></li>
+        </ul>
+      </div>
+
+      <div class="lab-nav">
+        <a href="lab-00-terminal.html">&larr; Lab 0: The Terminal</a>
+        <span class="lab-nav-spacer"></span>
+        <a href="lab-02-what-is-ai.html" class="next-btn">Lab 2: What Is AI? &rarr;</a>
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>

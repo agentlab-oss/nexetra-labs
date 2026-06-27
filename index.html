@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI &amp; Linux Foundations — Nexetra Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="labs.css" />
+  <style>
+    .hub-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 48px 48px 40px;
+    }
+    .hub-header .eyebrow {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent-2);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .hub-header h1 { font-size: 2.2rem; font-weight: 700; margin-bottom: 12px; }
+    .hub-header p { color: var(--text-dim); max-width: 560px; font-size: 0.95rem; margin-bottom: 0; }
+    .hub-content { padding: 40px 48px 80px; max-width: 1000px; }
+    .track-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 8px;
+    }
+    .track-header h2 { font-size: 1.1rem; font-weight: 700; }
+    .track-bar {
+      width: 3px; height: 20px;
+      background: linear-gradient(to bottom, var(--accent), var(--accent-2));
+      border-radius: 2px;
+    }
+    .track-desc { color: var(--text-dim); font-size: 0.88rem; margin-bottom: 24px; }
+  </style>
+</head>
+<body>
+
+  <nav class="sidebar">
+    <a href="../index.html" class="sidebar-logo">
+      <span class="logo-mark">NX</span>
+      <span class="logo-info">
+        <span class="logo-name">Nexetra Lab</span>
+        <span class="logo-sub">AI &amp; Linux Foundations</span>
+      </span>
+    </a>
+    <span class="nav-section-label">Foundations</span>
+    <a href="lab-00-terminal.html" class="nav-item">
+      <span class="nav-num">0</span>
+      <span class="nav-info">
+        <span class="nav-title">The Terminal</span>
+        <span class="nav-time">~20 min</span>
+      </span>
+    </a>
+    <a href="lab-01-linux-basics.html" class="nav-item">
+      <span class="nav-num">1</span>
+      <span class="nav-info">
+        <span class="nav-title">Linux Basics</span>
+        <span class="nav-time">~25 min</span>
+      </span>
+    </a>
+    <a href="lab-02-what-is-ai.html" class="nav-item">
+      <span class="nav-num">2</span>
+      <span class="nav-info">
+        <span class="nav-title">What Is AI?</span>
+        <span class="nav-time">~20 min</span>
+      </span>
+    </a>
+    <a href="lab-03-what-is-ollama.html" class="nav-item">
+      <span class="nav-num">3</span>
+      <span class="nav-info">
+        <span class="nav-title">What Is Ollama?</span>
+        <span class="nav-time">~20 min</span>
+      </span>
+    </a>
+    <a href="lab-04-first-ai-chat.html" class="nav-item">
+      <span class="nav-num">4</span>
+      <span class="nav-info">
+        <span class="nav-title">Your First AI Chat</span>
+        <span class="nav-time">~25 min</span>
+      </span>
+    </a>
+    <a href="lab-05-python-ollama.html" class="nav-item">
+      <span class="nav-num">5</span>
+      <span class="nav-info">
+        <span class="nav-title">Python + Ollama</span>
+        <span class="nav-time">~30 min</span>
+      </span>
+    </a>
+    <div class="sidebar-footer">
+      <a href="../user-manual.html">User Manual</a>
+      <a href="https://mvp.nexetra.online">Nexetra Lab Home</a>
+    </div>
+  </nav>
+
+  <div class="main">
+    <header class="hub-header">
+      <p class="eyebrow">Nexetra Lab &mdash; Course Track</p>
+      <h1>AI &amp; Linux Foundations</h1>
+      <p>Six hands-on labs that take you from zero — no Linux experience, no coding background — to writing Python scripts that talk to a real AI model running on your own machine.</p>
+    </header>
+
+    <div class="hub-content">
+      <div class="track-header">
+        <div class="track-bar"></div>
+        <h2>Foundation Track &mdash; 6 Labs &mdash; ~2 hrs total</h2>
+      </div>
+      <p class="track-desc">Complete the labs in order. Each one builds on the last. You need a Nexetra Lab session open &mdash; if you haven&rsquo;t enrolled yet, start with the <a href="../user-manual.html">User Manual</a>.</p>
+
+      <div class="labs-grid">
+
+        <a href="lab-00-terminal.html" class="lab-card">
+          <span class="lab-card-num">0</span>
+          <h3>The Terminal</h3>
+          <p>What is a terminal and why does it exist? Learn to read the prompt, run your first commands, and recover when things go wrong.</p>
+          <div class="lab-card-footer">
+            <span>~20 min &middot; Beginner</span>
+            <span class="start">Start &rarr;</span>
+          </div>
+        </a>
+
+        <a href="lab-01-linux-basics.html" class="lab-card">
+          <span class="lab-card-num">1</span>
+          <h3>Linux Basics</h3>
+          <p>Navigate the Linux file system, create and edit files, install software with <code>apt</code>, and understand permissions.</p>
+          <div class="lab-card-footer">
+            <span>~25 min &middot; Beginner</span>
+            <span class="start">Start &rarr;</span>
+          </div>
+        </a>
+
+        <a href="lab-02-what-is-ai.html" class="lab-card">
+          <span class="lab-card-num">2</span>
+          <h3>What Is AI?</h3>
+          <p>Plain-English concepts behind language models: tokens, weights, inference. Understand what&rsquo;s actually happening before you touch it.</p>
+          <div class="lab-card-footer">
+            <span>~20 min &middot; Beginner</span>
+            <span class="start">Start &rarr;</span>
+          </div>
+        </a>
+
+        <a href="lab-03-what-is-ollama.html" class="lab-card">
+          <span class="lab-card-num">3</span>
+          <h3>What Is Ollama?</h3>
+          <p>Meet the model server already running in your lab. Learn what HTTP APIs are, check which models are loaded, and prepare for your first query.</p>
+          <div class="lab-card-footer">
+            <span>~20 min &middot; Beginner</span>
+            <span class="start">Start &rarr;</span>
+          </div>
+        </a>
+
+        <a href="lab-04-first-ai-chat.html" class="lab-card">
+          <span class="lab-card-num">4</span>
+          <h3>Your First AI Chat</h3>
+          <p>Use <code>curl</code> to send your first prompt to the AI from the terminal. Read the raw JSON response and extract just the text.</p>
+          <div class="lab-card-footer">
+            <span>~25 min &middot; Beginner</span>
+            <span class="start">Start &rarr;</span>
+          </div>
+        </a>
+
+        <a href="lab-05-python-ollama.html" class="lab-card">
+          <span class="lab-card-num">5</span>
+          <h3>Python + Ollama</h3>
+          <p>Write a Python script that talks to the AI, then build a working interactive chatbot in under 30 lines. Your first AI-powered program.</p>
+          <div class="lab-card-footer">
+            <span>~30 min &middot; Beginner</span>
+            <span class="start">Start &rarr;</span>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

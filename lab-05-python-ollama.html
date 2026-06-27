@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lab 5 · Python + Ollama — Nexetra Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="labs.css" />
+  <style>
+    .file-header {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius) var(--radius) 0 0;
+      padding: 8px 16px;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      border-bottom: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .file-header::before {
+      content: "";
+      display: inline-block;
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--accent-2);
+    }
+    .file-header + pre {
+      border-radius: 0 0 var(--radius) var(--radius);
+      margin-top: 0;
+    }
+    .py-kw   { color: #c084fc; }
+    .py-fn   { color: #60a5fa; }
+    .py-str  { color: #86efac; }
+    .py-num  { color: #fb923c; }
+    .py-comment { color: #475569; font-style: italic; }
+    .py-self  { color: #fb923c; }
+    .result-box {
+      background: #030610;
+      border: 1px solid rgba(52,211,153,0.2);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      font-family: var(--mono);
+      font-size: 0.84rem;
+      color: #86efac;
+      margin: 14px 0 22px;
+      line-height: 1.7;
+    }
+    .result-label {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--green);
+      opacity: 0.6;
+      margin-bottom: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="sidebar">
+    <a href="index.html" class="sidebar-logo">
+      <span class="logo-mark">NX</span>
+      <span class="logo-info">
+        <span class="logo-name">Nexetra Lab</span>
+        <span class="logo-sub">AI &amp; Linux Foundations</span>
+      </span>
+    </a>
+    <span class="nav-section-label">Foundations</span>
+    <a href="lab-00-terminal.html" class="nav-item">
+      <span class="nav-num">0</span>
+      <span class="nav-info"><span class="nav-title">The Terminal</span><span class="nav-time">~20 min</span></span>
+    </a>
+    <a href="lab-01-linux-basics.html" class="nav-item">
+      <span class="nav-num">1</span>
+      <span class="nav-info"><span class="nav-title">Linux Basics</span><span class="nav-time">~25 min</span></span>
+    </a>
+    <a href="lab-02-what-is-ai.html" class="nav-item">
+      <span class="nav-num">2</span>
+      <span class="nav-info"><span class="nav-title">What Is AI?</span><span class="nav-time">~20 min</span></span>
+    </a>
+    <a href="lab-03-what-is-ollama.html" class="nav-item">
+      <span class="nav-num">3</span>
+      <span class="nav-info"><span class="nav-title">What Is Ollama?</span><span class="nav-time">~20 min</span></span>
+    </a>
+    <a href="lab-04-first-ai-chat.html" class="nav-item">
+      <span class="nav-num">4</span>
+      <span class="nav-info"><span class="nav-title">Your First AI Chat</span><span class="nav-time">~25 min</span></span>
+    </a>
+    <a href="lab-05-python-ollama.html" class="nav-item active">
+      <span class="nav-num">5</span>
+      <span class="nav-info"><span class="nav-title">Python + Ollama</span><span class="nav-time">~30 min</span></span>
+    </a>
+    <div class="sidebar-footer">
+      <a href="https://mvp.nexetra.online/user-manual.html">User Manual</a>
+      <a href="index.html">All Labs</a>
+    </div>
+  </nav>
+
+  <div class="main">
+    <header class="lab-header">
+      <div class="lab-breadcrumb">
+        <a href="index.html">Labs</a><span class="sep">/</span>Lab 5
+      </div>
+      <div class="lab-meta">
+        <span class="badge badge-lab">Lab 5</span>
+        <span class="badge badge-time">~30 min</span>
+        <span class="badge badge-level">Beginner</span>
+      </div>
+      <h1>Python + Ollama</h1>
+      <p class="subtitle">Move from one-line curl commands to real Python scripts. By the end of this lab you will have a working interactive chatbot.</p>
+    </header>
+
+    <div class="content">
+
+      <div class="progress-wrap">
+        <div class="progress-label">Progress &mdash; Lab 5 of 5</div>
+        <div class="progress-bar"><div class="progress-fill" style="width: 83%"></div></div>
+      </div>
+
+      <!-- SECTION 1 -->
+      <h2>Why Python Instead of curl?</h2>
+      <p>
+        Curl is great for testing a single request. But it gets clunky fast. Escaping quotes, piping through Python anyway, no variables, no loops. Python handles all of that cleanly:
+      </p>
+
+      <div class="concept-grid">
+        <div class="concept-card">
+          <h4>curl (what you did in Lab 4)</h4>
+          <p>Good for quick one-off requests. Gets messy with complex logic, loops, or string formatting. Hard to reuse.</p>
+        </div>
+        <div class="concept-card">
+          <h4>Python (this lab)</h4>
+          <p>Handles JSON natively. Easy to loop, conditionally respond, store history, format output. This is how real applications work.</p>
+        </div>
+      </div>
+
+      <!-- SECTION 2 -->
+      <h2>Install the requests Library</h2>
+      <p>Python comes with a built-in HTTP library, but <code>requests</code> is much easier to use and is the industry standard:</p>
+
+      <pre><span class="prompt">$ </span>pip3 install requests --break-system-packages
+<span class="out">Collecting requests
+  Downloading requests-2.32.3-py3-none-any.whl (64 kB)
+...
+Successfully installed requests-2.32.3</span></pre>
+
+      <div class="callout tip">
+        <strong>What is <code>--break-system-packages</code>?</strong> Ubuntu 24.04 protects its system Python from accidental changes. That flag says "I know what I am doing — install it anyway." In a real project you would use a virtual environment (<code>venv</code>) instead. For this lab, the flag is fine.
+      </div>
+
+      <!-- SECTION 3 -->
+      <h2>Script 1 — Hello AI</h2>
+      <p>Create your first Python script. Use <code>nano</code> (a simple terminal text editor):</p>
+
+      <pre><span class="prompt">$ </span>nano hello-ai.py</pre>
+
+      <p>Type this code. When you are done, press <kbd>Ctrl</kbd>+<kbd>X</kbd>, then <kbd>Y</kbd>, then <kbd>Enter</kbd> to save and exit.</p>
+
+      <div class="file-header">hello-ai.py</div>
+      <pre><span class="py-kw">import</span> requests
+
+MODEL = <span class="py-str">"phi3:latest"</span>  <span class="py-comment"># replace with YOUR model name</span>
+
+response = requests.<span class="py-fn">post</span>(
+    <span class="py-str">"http://localhost:11435/api/generate"</span>,
+    json={
+        <span class="py-str">"model"</span>: MODEL,
+        <span class="py-str">"prompt"</span>: <span class="py-str">"Explain what Python is in one sentence."</span>,
+        <span class="py-str">"stream"</span>: <span class="py-kw">False</span>
+    }
+)
+
+data = response.<span class="py-fn">json</span>()
+<span class="py-fn">print</span>(data[<span class="py-str">"response"</span>])</pre>
+
+      <p>Run it:</p>
+      <pre><span class="prompt">$ </span>python3 hello-ai.py</pre>
+
+      <div class="result-box">
+        <div class="result-label">Output</div>
+        Python is a high-level, interpreted programming language known for its clean syntax and readability, widely used in web development, data science, automation, and artificial intelligence.
+      </div>
+
+      <p>No escaping. No pipes. Just clean Python code that sends a prompt and prints the answer.</p>
+
+      <h3>What each line does</h3>
+      <table>
+        <tr><th>Code</th><th>What it does</th></tr>
+        <tr><td>import requests</td><td>Load the requests library</td></tr>
+        <tr><td>requests.post(...)</td><td>Send an HTTP POST request to Ollama</td></tr>
+        <tr><td>json={...}</td><td>Send Python dict as JSON — requests handles the conversion automatically</td></tr>
+        <tr><td>response.json()</td><td>Parse the JSON response into a Python dictionary</td></tr>
+        <tr><td>data["response"]</td><td>Look up the "response" key — the AI-generated text</td></tr>
+      </table>
+
+      <!-- SECTION 4 -->
+      <h2>Script 2 — A Reusable Function</h2>
+      <p>Repeating the same <code>requests.post</code> block every time is tedious. Wrap it in a function:</p>
+
+      <div class="file-header">ask.py</div>
+      <pre><span class="py-kw">import</span> requests
+
+MODEL = <span class="py-str">"phi3:latest"</span>  <span class="py-comment"># replace with YOUR model name</span>
+
+<span class="py-kw">def</span> <span class="py-fn">ask</span>(prompt):
+    r = requests.<span class="py-fn">post</span>(
+        <span class="py-str">"http://localhost:11435/api/generate"</span>,
+        json={<span class="py-str">"model"</span>: MODEL, <span class="py-str">"prompt"</span>: prompt, <span class="py-str">"stream"</span>: <span class="py-kw">False</span>}
+    )
+    <span class="py-kw">return</span> r.<span class="py-fn">json</span>()[<span class="py-str">"response"</span>]
+
+
+<span class="py-fn">print</span>(<span class="py-fn">ask</span>(<span class="py-str">"What is the capital of France?"</span>))
+<span class="py-fn">print</span>()
+<span class="py-fn">print</span>(<span class="py-fn">ask</span>(<span class="py-str">"Name three reasons someone would learn Linux."</span>))</pre>
+
+      <pre><span class="prompt">$ </span>python3 ask.py</pre>
+
+      <div class="result-box">
+        <div class="result-label">Output</div>
+        Paris is the capital of France.<br><br>
+        Three reasons someone would learn Linux: 1) It powers most web servers, cloud infrastructure, and Android devices, making it essential for IT and software careers. 2) It is free and open-source, allowing deep customization and learning without licensing costs. 3) It develops strong command-line and scripting skills that transfer to cybersecurity, DevOps, and data engineering roles.
+      </div>
+
+      <!-- SECTION 5 -->
+      <h2>Script 3 — Interactive Chatbot</h2>
+      <p>Now build something you can actually talk to. This adds a loop that keeps asking for input until you type <code>quit</code>:</p>
+
+      <div class="file-header">chatbot.py</div>
+      <pre><span class="py-kw">import</span> requests
+
+MODEL = <span class="py-str">"phi3:latest"</span>  <span class="py-comment"># replace with YOUR model name</span>
+
+<span class="py-kw">def</span> <span class="py-fn">ask</span>(prompt):
+    r = requests.<span class="py-fn">post</span>(
+        <span class="py-str">"http://localhost:11435/api/generate"</span>,
+        json={<span class="py-str">"model"</span>: MODEL, <span class="py-str">"prompt"</span>: prompt, <span class="py-str">"stream"</span>: <span class="py-kw">False</span>}
+    )
+    <span class="py-kw">return</span> r.<span class="py-fn">json</span>()[<span class="py-str">"response"</span>]
+
+
+<span class="py-fn">print</span>(<span class="py-str">"Nexetra Chatbot — powered by"</span>, MODEL)
+<span class="py-fn">print</span>(<span class="py-str">"Type your question, or 'quit' to exit."</span>)
+<span class="py-fn">print</span>(<span class="py-str">"-"</span> * <span class="py-num">48</span>)
+
+<span class="py-kw">while</span> <span class="py-kw">True</span>:
+    user_input = <span class="py-fn">input</span>(<span class="py-str">"\nYou: "</span>)
+
+    <span class="py-kw">if</span> user_input.strip().<span class="py-fn">lower</span>() == <span class="py-str">"quit"</span>:
+        <span class="py-fn">print</span>(<span class="py-str">"Goodbye!"</span>)
+        <span class="py-kw">break</span>
+
+    <span class="py-kw">if not</span> user_input.strip():
+        <span class="py-kw">continue</span>
+
+    <span class="py-fn">print</span>(<span class="py-str">"\nAI: "</span>, end=<span class="py-str">""</span>)
+    <span class="py-fn">print</span>(<span class="py-fn">ask</span>(user_input))</pre>
+
+      <pre><span class="prompt">$ </span>python3 chatbot.py</pre>
+
+      <div class="result-box">
+        <div class="result-label">Example session</div>
+        Nexetra Chatbot — powered by phi3:latest<br>
+        Type your question, or 'quit' to exit.<br>
+        ────────────────────────────────────────────────<br><br>
+        You: What is a container?<br><br>
+        AI: A container is a lightweight, isolated environment that packages an application and its dependencies together, allowing it to run consistently across different computing environments without interfering with other applications.<br><br>
+        You: quit<br>
+        Goodbye!
+      </div>
+
+      <p>You just wrote a working AI chatbot in 22 lines of Python.</p>
+
+      <!-- SECTION 6 -->
+      <h2>Bonus: Add a System Prompt</h2>
+      <p>A <strong>system prompt</strong> is hidden instructions that shape how the model behaves — its persona, rules, or context. You can add one by prepending it to the user's prompt:</p>
+
+      <div class="file-header">expert-bot.py</div>
+      <pre><span class="py-kw">import</span> requests
+
+MODEL = <span class="py-str">"phi3:latest"</span>
+
+SYSTEM = <span class="py-str">"""You are a Linux expert helping beginner IT students.
+Keep your answers short and practical. Always give an example command."""</span>
+
+<span class="py-kw">def</span> <span class="py-fn">ask</span>(prompt):
+    full_prompt = <span class="py-str">f"System: </span>{SYSTEM}<span class="py-str">\n\nUser: </span>{prompt}<span class="py-str">\nAssistant:"</span>
+    r = requests.<span class="py-fn">post</span>(
+        <span class="py-str">"http://localhost:11435/api/generate"</span>,
+        json={<span class="py-str">"model"</span>: MODEL, <span class="py-str">"prompt"</span>: full_prompt, <span class="py-str">"stream"</span>: <span class="py-kw">False</span>}
+    )
+    <span class="py-kw">return</span> r.<span class="py-fn">json</span>()[<span class="py-str">"response"</span>]
+
+
+<span class="py-fn">print</span>(<span class="py-str">"Linux Expert Bot — ask me anything about Linux"</span>)
+<span class="py-fn">print</span>(<span class="py-str">"-"</span> * <span class="py-num">48</span>)
+
+<span class="py-kw">while</span> <span class="py-kw">True</span>:
+    q = <span class="py-fn">input</span>(<span class="py-str">"\nYou: "</span>)
+    <span class="py-kw">if</span> q.strip().<span class="py-fn">lower</span>() == <span class="py-str">"quit"</span>:
+        <span class="py-kw">break</span>
+    <span class="py-fn">print</span>(<span class="py-str">"\nExpert:"</span>, <span class="py-fn">ask</span>(q))</pre>
+
+      <p>Try asking it: <em>"How do I find all files larger than 100MB?"</em> — the system prompt steers it to give short, practical answers with commands.</p>
+
+      <div class="callout success">
+        <strong>This is how every AI product is built.</strong> System prompts shape the model into a customer service agent, a coding assistant, a tutor, or anything else — all on top of the same base model.
+      </div>
+
+      <!-- SECTION 7 -->
+      <h2>Where to Go Next</h2>
+      <p>You have completed the Foundation Track. Here is what you can explore on your own:</p>
+
+      <table>
+        <tr><th>Idea</th><th>How to start</th></tr>
+        <tr><td>Memory across turns</td><td>Build a list of past messages and include them in each new prompt</td></tr>
+        <tr><td>Save answers to a file</td><td>Use <code>with open("log.txt", "a") as f: f.write(...)</code></td></tr>
+        <tr><td>Use the /api/chat endpoint</td><td>Ollama has a chat-format API with <code>messages</code> arrays — handles history natively</td></tr>
+        <tr><td>Try a different model</td><td>Ask your instructor — additional models may be available</td></tr>
+        <tr><td>Build a web interface</td><td>Flask + requests + Ollama = a local web chatbot in ~50 lines</td></tr>
+      </table>
+
+      <!-- SUMMARY -->
+      <div class="summary-box">
+        <h3>Foundation Track Complete</h3>
+        <ul>
+          <li>You installed a Python library with <code>pip3</code></li>
+          <li>You wrote a Python script that sends prompts to Ollama using <code>requests</code></li>
+          <li>You wrapped the API call in a reusable <code>ask()</code> function</li>
+          <li>You built an interactive chatbot with a <code>while True</code> loop and <code>input()</code></li>
+          <li>You added a system prompt to shape the model's persona</li>
+          <li>You went from zero to a working AI application in your own lab environment</li>
+        </ul>
+      </div>
+
+      <div class="lab-nav">
+        <a href="lab-04-first-ai-chat.html">&larr; Lab 4: Your First AI Chat</a>
+        <span class="lab-nav-spacer"></span>
+        <a href="index.html" class="next-btn">All Labs &rarr;</a>
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>
